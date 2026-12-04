@@ -1,101 +1,103 @@
-# ResumeForge 🚀
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/banner-light.svg">
+    <img alt="ResumeForge. Build a resume, preview it live, download the PDF." src="docs/media/banner-light.svg" width="880">
+  </picture>
+</p>
 
-**The Professional Resume Builder That Gets You Hired**
+<p align="center">
+  A resume builder that runs entirely in your browser. Fill in six sections, watch the resume update as you type, switch between three templates, and download a text-based PDF. No account, and nothing is uploaded.
+</p>
 
-ResumeForge is a modern, intuitive web application that helps job seekers create professional, ATS-friendly resumes in minutes. Built with React and featuring a beautiful, responsive design, ResumeForge makes resume building effortless and enjoyable.
+<p align="center">
+  <a href="https://resumeforge-sam.netlify.app/"><strong>Open ResumeForge</strong></a> ·
+  <a href="#run-it-locally">Run it locally</a>
+</p>
 
-## ✨ Features
+<p align="center">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-15181c?style=flat-square">
+  <img alt="Tailwind CSS 3" src="https://img.shields.io/badge/Tailwind%20CSS-3-15181c?style=flat-square">
+  <img alt="PDF via @react-pdf/renderer" src="https://img.shields.io/badge/PDF-%40react--pdf%2Frenderer-15181c?style=flat-square">
+  <img alt="No account, no upload" src="https://img.shields.io/badge/your%20data-stays%20in%20the%20browser-0f766e?style=flat-square">
+</p>
 
-### 🎨 **Beautiful Templates**
-- **Modern Template**: Clean, professional design with emerald accents
-- **Classic Template**: Traditional serif layout for conservative industries  
-- **Minimal Template**: Clean black & white design for tech roles
-- **Live Preview**: See changes in real-time as you build
+<p align="center">
+  <img alt="The preview page. On the left, the Modern, Classic and Minimal templates, with Modern selected. On the right, a sample resume for Jordan Lee, a frontend developer, with summary, work experience, education, skill bars and a project." src="docs/media/resumeforge-preview.webp" width="880">
+</p>
 
-### 🛠️ **Powerful Builder**
-- **Intuitive Forms**: Step-by-step guided process
-- **Dynamic Sections**: Add/remove work experience, education, skills, and projects
-- **Auto-Save**: Never lose your progress with automatic local storage
-- **Profile Pictures**: Upload and preview profile photos
-- **Smart Validation**: Helpful tips and guidance throughout
+## Why
 
-### 📄 **Professional Export**
-- **High-Quality PDF**: Download print-ready resumes
-- **ATS-Friendly**: Optimized for Applicant Tracking Systems
-- **Multiple Formats**: Choose from different template styles
-- **Instant Download**: Get your resume in seconds
+Most online resume builders ask for an account before you can download anything, and some keep your work history on their servers. ResumeForge keeps everything in your browser's local storage and builds the PDF on your machine, so there is nothing to sign up for and nothing to delete afterwards.
 
-### 🔒 **Privacy First**
-- **Local Storage**: Your data stays in your browser
-- **No Registration**: Start building immediately
-- **Completely Private**: No server uploads required
-- **GDPR Compliant**: Full control over your personal data
+## Contents
 
+- [How it works](#how-it-works)
+- [The six sections](#the-six-sections)
+- [Templates](#templates)
+- [Privacy](#privacy)
+- [Run it locally](#run-it-locally)
+- [Project structure](#project-structure)
 
-## 🏗️ Project Structure
+## How it works
+
+1. **Build.** The builder walks you through six sections, one step at a time, with a live preview beside the form.
+2. **Preview.** The preview page shows the full resume and lets you switch templates. Your content stays the same when you switch.
+3. **Download.** The PDF is drawn with `@react-pdf/renderer`, so it contains real text rather than a screenshot of the page. The file is named after you and the template, for example `Jordan Lee_modern.pdf`.
+
+<p align="center">
+  <img alt="The builder. A step indicator shows step 1 of 6, cards for Personal Info, Summary and Work Experience, and a live preview of the resume on the right." src="docs/media/resumeforge-builder.webp" width="880">
+</p>
+
+## The six sections
+
+| Section | What you enter |
+|---|---|
+| Personal info | Name, job title, email, phone, location, website and an optional photo |
+| Summary | A short professional summary |
+| Work experience | Company, position, dates (or "current") and responsibilities, as many entries as you need |
+| Education | Institution, degree, field and years |
+| Skills | Each skill with a level: Beginner, Intermediate, Advanced or Expert |
+| Projects | Title, description, link and technologies |
+
+## Templates
+
+| Template | Look |
+|---|---|
+| Modern | Blue accents, skill bars, a clear section rule |
+| Classic | Serif type and a centered header |
+| Minimal | Black and white, monospace type |
+
+Each template has a matching PDF layout, so the download looks like the preview.
+
+## Privacy
+
+Everything you type is saved to `localStorage` under the key `cvMakerData` as you go, so a refresh does not lose your work. Nothing is sent to a server: the site is static files on Netlify and the PDF is generated in the browser. To start over, clear the site's data in your browser.
+
+## Run it locally
+
+You need Node.js 18 or newer.
+
+```sh
+git clone https://github.com/SamisDone/ResumeForge.git
+cd ResumeForge
+npm install
+npm start          # development server on http://localhost:3000
+npm run build      # production build in build/
+```
+
+The live site is deployed from `main` on Netlify with the settings in [`netlify.toml`](netlify.toml).
+
+## Project structure
 
 ```
 src/
-├── components/           # Reusable UI components
-│   ├── forms/           # Form components for each section
-│   ├── templates/       # Resume template components
-│   ├── pdf/            # PDF export templates
-│   ├── Navbar.js       # Navigation component
-│   └── CVPreview.js    # Live preview component
-├── pages/              # Main page components
-│   ├── HomePage.js     # Landing page
-│   ├── CVBuilderPage.js # Resume builder interface
-│   └── PreviewPage.js  # Preview and export page
-├── context/            # React Context for state management
-│   └── CVContext.js    # Global CV data context
-├── styles/             # CSS and styling
-└── App.js             # Main application component
+├── pages/          HomePage, CVBuilderPage, PreviewPage
+├── components/
+│   ├── forms/      one form per section
+│   ├── templates/  the on-screen templates
+│   └── pdf/        the matching PDF templates
+└── context/        CVContext: the resume state, its reducer and the local-storage sync
 ```
 
-## 🎯 Usage
-
-### Building Your Resume
-
-1. **Personal Information**: Add your contact details and upload a profile picture
-2. **Professional Summary**: Write a compelling summary of your experience
-3. **Work Experience**: Add your employment history with detailed responsibilities
-4. **Education**: Include your academic background and qualifications
-5. **Skills**: List your technical and soft skills with proficiency levels
-6. **Projects**: Showcase your portfolio and notable achievements
-
-### Choosing Templates
-
-- Navigate to the **Preview** page to see your resume in different styles
-- Switch between Modern, Classic, and Minimal templates
-- Your data is preserved when switching templates
-- Download your preferred version as PDF
-
-## 🛠️ Built With
-
-- **React 18** - Modern JavaScript library for building user interfaces
-- **Tailwind CSS** - Utility-first CSS framework for rapid UI development
-- **React Router** - Declarative routing for React applications
-- **React PDF** - High-quality PDF generation for resumes
-- **Lucide React** - Beautiful, customizable icons
-- **Context API** - Built-in React state management
-
-## 📱 Responsive Design
-
-ResumeForge works perfectly on all devices:
-- **Desktop**: Full-featured experience with side-by-side editing and preview
-- **Tablet**: Optimized layout for touch interactions
-- **Mobile**: Streamlined interface for on-the-go editing
-
-## 🎨 Design System
-
-### Color Palette
-- **Primary**: Emerald to Cyan gradient (`from-emerald-500 to-cyan-500`)
-- **Neutral**: Slate grays for professional appearance
-- **Background**: Subtle gradients for visual depth
-- **Text**: High contrast ratios for accessibility
-
-### Typography
-- **Headings**: Bold, modern fonts for impact
-- **Body**: Clean, readable fonts for content
-- **Code**: Monospace fonts for technical elements
-
+Built with React 19, React Router 7, Tailwind CSS 3, `@react-pdf/renderer` and Lucide icons, on Create React App.
