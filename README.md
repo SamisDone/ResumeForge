@@ -20,6 +20,7 @@
   <img alt="Tailwind CSS 3" src="https://img.shields.io/badge/Tailwind%20CSS-3-15181c?style=flat-square">
   <img alt="PDF via @react-pdf/renderer" src="https://img.shields.io/badge/PDF-%40react--pdf%2Frenderer-15181c?style=flat-square">
   <img alt="No account, no upload" src="https://img.shields.io/badge/your%20data-stays%20in%20the%20browser-0f766e?style=flat-square">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-15181c?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -101,3 +102,7 @@ src/
 ```
 
 Built with React 19, React Router 7, Tailwind CSS 3, `@react-pdf/renderer` and Lucide icons, on Create React App.
+
+## License
+
+[MIT](LICENSE)
