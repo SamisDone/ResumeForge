@@ -6,11 +6,13 @@ import EducationForm from '../components/forms/EducationForm';
 import SkillsForm from '../components/forms/SkillsForm';
 import ProjectsForm from '../components/forms/ProjectsForm';
 import CVPreview from '../components/CVPreview';
+import { useCV } from '../context/CVContext';
 import { User, FileText, Briefcase, GraduationCap, Code, FolderOpen } from 'lucide-react';
 
 
 const CVBuilderPage = () => {
   const [activeSection, setActiveSection] = useState('personal');
+  const { saveFailed } = useCV();
 
   const sections = [
     { id: 'personal', label: 'Personal Info', icon: User, component: PersonalInfoForm, color: 'from-slate-600 to-slate-700', bgColor: 'from-slate-50 to-slate-100', description: 'Basic information and contact details' },
@@ -90,6 +92,12 @@ const CVBuilderPage = () => {
             </div>
           </div>
         </div>
+
+        {saveFailed && (
+          <p role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            Your latest changes aren't saved, because this browser's storage is full or turned off. Download your PDF before you close this page.
+          </p>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Form Section */}

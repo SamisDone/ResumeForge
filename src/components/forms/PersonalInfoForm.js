@@ -1,11 +1,38 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { useCV } from '../../context/CVContext';
 import { Upload, X } from 'lucide-react';
+
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+const PHOTO_SIZE = 400;
+
+// The CV is saved in localStorage, which holds about 5 MB in all, so store a small copy
+// of the photo instead of the original.
+const shrinkPhoto = async (file) => {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+
+    const scale = Math.min(1, PHOTO_SIZE / Math.min(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; // JPEG has no transparency
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.85);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+};
 
 const PersonalInfoForm = () => {
   const { state, dispatch, actionTypes } = useCV();
   const { personalInfo } = state;
   const fileInputRef = useRef(null);
+  const [photoError, setPhotoError] = useState('');
 
   const handleInputChange = (field, value) => {
     dispatch({
@@ -14,14 +41,19 @@ const PersonalInfoForm = () => {
     });
   };
 
-  const handleImageUpload = (event) => {
+  const handleImageUpload = async (event) => {
     const file = event.target.files[0];
-    if (file && file.type.startsWith('image/')) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        handleInputChange('profilePicture', e.target.result);
-      };
-      reader.readAsDataURL(file);
+    if (!file) return;
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setPhotoError('That photo is larger than 5MB. Choose a smaller one.');
+      return;
+    }
+    try {
+      handleInputChange('profilePicture', await shrinkPhoto(file));
+      setPhotoError('');
+    } catch {
+      setPhotoError("That file couldn't be opened as a photo. Try a JPG or PNG.");
     }
   };
 
@@ -76,6 +108,7 @@ const PersonalInfoForm = () => {
               Upload Photo
             </label>
             <p className="text-xs text-gray-500 mt-1">JPG, PNG up to 5MB</p>
+            {photoError && <p role="alert" className="text-xs text-red-600 mt-1">{photoError}</p>}
           </div>
         </div>
       </div>

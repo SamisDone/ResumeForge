@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react';
+import React, { createContext, useContext, useReducer, useEffect, useState } from 'react';
 
 // Initial state for CV data
 const initialState = {
@@ -193,6 +193,7 @@ export const useCV = () => {
 // CV Provider component
 export const CVProvider = ({ children }) => {
   const [state, dispatch] = useReducer(cvReducer, initialState);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   // Load data from localStorage on mount
   useEffect(() => {
@@ -209,13 +210,21 @@ export const CVProvider = ({ children }) => {
 
   // Save data to localStorage whenever state changes
   useEffect(() => {
-    localStorage.setItem('cvMakerData', JSON.stringify(state));
+    try {
+      localStorage.setItem('cvMakerData', JSON.stringify(state));
+      setSaveFailed(false);
+    } catch (error) {
+      // Storage is full or blocked. Keep the editor working and say so.
+      console.error('Error saving CV data:', error);
+      setSaveFailed(true);
+    }
   }, [state]);
 
   const value = {
     state,
     dispatch,
-    actionTypes
+    actionTypes,
+    saveFailed
   };
 
   return (
